@@ -11,14 +11,6 @@
   },
   "rewrites": [
     {
-      "source": "/movie/:id",
-      "destination": "/stream/movie/tmdb::id.json"
-    },
-    {
-      "source": "/tv/:id/:season/:episode",
-      "destination": "/stream/series/tmdb::id::season::episode.json"
-    },
-    {
       "source": "/api/:path*",
       "destination": "/api/index.js"
     },
