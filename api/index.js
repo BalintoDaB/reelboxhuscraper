@@ -14,9 +14,9 @@ module.exports = (req, res) => {
   const isReelboxRoute = Boolean(movieMatch || episodeMatch);
 
   if (movieMatch) {
-    req.url = `/stream/movie/tmdb:\${movieMatch[1]}.json\${query}`;
+    req.url = '/stream/movie/tmdb:' + movieMatch[1] + '.json' + query;
   } else if (episodeMatch) {
-    req.url = `/stream/series/tmdb:\${episodeMatch[1]}:\${episodeMatch[2]}:\${episodeMatch[3]}.json\${query}`;
+    req.url = '/stream/series/tmdb:' + episodeMatch[1] + ':' + episodeMatch[2] + ':' + episodeMatch[3] + '.json' + query;
   }
 
   if (isReelboxRoute) {
