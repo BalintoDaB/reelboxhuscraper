@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "regions": [
+    "fra1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/movie/:id",
+      "destination": "/stream/movie/:id.json"
+    },
+    {
+      "source": "/tv/:id/:season/:episode",
+      "destination": "/stream/series/:id::season::episode.json"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/manifest.json",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/manifest.json",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/catalog/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/catalog/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/meta/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/meta/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/subtitles/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/subtitles/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/stream/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/stream/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/configure",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/:config/configure",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/",
+      "destination": "/api/index.js"
+    }
+  ]
+}
