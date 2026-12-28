@@ -9,14 +9,14 @@ module.exports = (req, res) => {
   const pathname = queryIndex === -1 ? originalUrl : originalUrl.slice(0, queryIndex);
   const query = queryIndex === -1 ? '' : originalUrl.slice(queryIndex);
 
-  const movieMatch = pathname.match(/^\\/movie\\/(\\d+)\\/?$/);
-  const episodeMatch = pathname.match(/^\\/tv\\/(\\d+)\\/(\\d+)\\/(\\d+)\\/?$/);
+  const movieMatch = pathname.match(/^\/movie\/(\d+)\/?$/);
+  const episodeMatch = pathname.match(/^\/tv\/(\d+)\/(\d+)\/(\d+)\/?$/);
   const isReelboxRoute = Boolean(movieMatch || episodeMatch);
 
   if (movieMatch) {
-    req.url = `/stream/movie/tmdb:${movieMatch[1]}.json${query}`;
+    req.url = `/stream/movie/tmdb:\${movieMatch[1]}.json\${query}`;
   } else if (episodeMatch) {
-    req.url = `/stream/series/tmdb:${episodeMatch[1]}:${episodeMatch[2]}:${episodeMatch[3]}.json${query}`;
+    req.url = `/stream/series/tmdb:\${episodeMatch[1]}:\${episodeMatch[2]}:\${episodeMatch[3]}.json\${query}`;
   }
 
   if (isReelboxRoute) {
@@ -34,7 +34,7 @@ module.exports = (req, res) => {
 
       // Stremio stream objects can expose either a direct URL or an external URL.
       const target = firstStream.url || firstStream.externalUrl;
-      if (typeof target !== 'string' || !/^https?:\\/\\//i.test(target)) {
+      if (typeof target !== 'string' || !/^https?:\/\//i.test(target)) {
         res.statusCode = 502;
         return res.type('text').send('The first stream does not contain a direct HTTP(S) URL');
       }
