@@ -19,12 +19,7 @@ https://YOUR-PROJECT.vercel.app/movie/{id}
 https://YOUR-PROJECT.vercel.app/tv/{id}/{season}/{episode}
 ```
 
-The short Reelbox routes rewrite to the upstream stream API. The equivalent direct API routes are:
-
-- Movie: `/stream/movie/tmdb:{id}.json`
-- Episode: `/stream/series/tmdb:{id}:{season}:{episode}.json`
-
-The API responds with `{ "streams": [...] }`. Stream URLs are resolved by the upstream scrapers; this service does not proxy video bytes.
+The short Reelbox routes call the upstream stream API, select the **first stream** from its `streams` array, and respond with an HTTP 302 redirect to that stream's direct `url` (or `externalUrl`). Reelbox therefore receives the video URL itself rather than a JSON list. The redirect does not proxy video bytes; playback is served by the original provider.
 
 ## Important Vercel notes
 
