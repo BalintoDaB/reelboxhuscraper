@@ -11,11 +11,11 @@
   "rewrites": [
     {
       "source": "/movie/:id",
-      "destination": "/stream/movie/:id.json"
+      "destination": "/stream/movie/tmdb::id.json"
     },
     {
       "source": "/tv/:id/:season/:episode",
-      "destination": "/stream/series/:id::season::episode.json"
+      "destination": "/stream/series/tmdb::id::season::episode.json"
     },
     {
       "source": "/api/:path*",
@@ -77,5 +77,6 @@
       "source": "/(.*)",
       "destination": "/api/index.js"
     }
-  ]
+  ],
+  "buildCommand": "npm run build"
 }
